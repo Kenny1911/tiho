@@ -1,0 +1,45 @@
+{
+    "name": "kenny1911/project-tempalte",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Kenny1911",
+            "email": "o-muzyka@mail.ru"
+        }
+    ],
+    "minimum-stability": "stable",
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "cs-fix": "./tools/php-cs-fixer/vendor/bin/php-cs-fixer fix",
+        "cs-check": "./tools/php-cs-fixer/vendor/bin/php-cs-fixer check",
+        "phpunit": "phpunit",
+        "phpstan": [
+            "./tools/phpstan/vendor/bin/phpstan clear-result-cache",
+            "./tools/phpstan/vendor/bin/phpstan analyse --memory-limit=1G"
+        ],
+        "checks": [
+            "@cs-check",
+            "@phpunit",
+            "@phpstan"
+        ]
+    },
+    "autoload": {
+        "psr-4": {
+            "Kenny1911\\ProjectName\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kenny1911\\Tests\\ProjectName\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.4"
+    }
+}
