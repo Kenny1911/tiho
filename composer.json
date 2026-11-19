@@ -1,6 +1,6 @@
 {
-    "name": "kenny1911/project-tempalte",
-    "type": "library",
+    "name": "kenny1911/password-exchange",
+    "type": "project",
     "license": "MIT",
     "authors": [
         {
@@ -28,12 +28,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Kenny1911\\ProjectName\\": "src/"
+            "Kenny1911\\PasswordExchange\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Kenny1911\\Tests\\ProjectName\\": "tests/"
+            "Kenny1911\\Tests\\PasswordExchange\\": "tests/"
         }
     },
     "require": {
