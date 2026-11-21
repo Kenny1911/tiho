@@ -9,7 +9,6 @@ $title = 'Тихо — безопасная передача секретов';
 <?php ob_start() ?>
 
 <section class="view active" id="create">
-    <div class="eyebrow">PRIVATE SHARING / 001</div>
     <h1>Передайте секрет.<br>Не оставляйте следов.</h1>
     <p class="intro">Сообщение будет зашифровано в вашем браузере. Мы сохраним только зашифрованные данные — без доступа к содержимому.</p>
 
@@ -61,41 +60,29 @@ $title = 'Тихо — безопасная передача секретов';
 </section>
 
 <section class="view" id="result">
-                <div class="eyebrow">PRIVATE SHARING / 002</div>
-                <div class="resulthead">
-                    <div class="successicon">
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                            <path d="m5 12 4 4L19 6"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="label">Секрет готов к отправке</div>
-                        <div class="hint">Данные зашифрованы на этом устройстве</div>
-                    </div>
-                </div>
-                <h1>Ссылка создана.<br>Теперь ваша очередь.</h1>
-                <p class="intro">Отправьте ссылку получателю удобным способом. Не публикуйте её в открытых каналах.</p>
+    <h1>Ссылка создана.<br>Теперь ваша очередь.</h1>
+    <p class="intro">Отправьте ссылку получателю удобным способом. Не публикуйте её в открытых каналах.</p>
 
-                <div class="panel">
-                    <div class="label">Ваша секретная ссылка</div>
-                    <div class="resultcard">
-                        <div class="smallcap">LINK · PRIVATE</div>
-                        <div class="linkrow">
-                            <input id="shareLink" readonly value="">
-                            <button class="copy" type="button" data-copy="#shareLink">Копировать</button>
-                        </div>
-                    </div>
-                    <div class="pills">
-                        <span class="pill">⌛ Живёт: <b id="resultExpiry">3 часа</b></span>
-                        <span class="pill">◉ <b id="resultOnce">Одноразовый доступ</b></span>
-                        <span class="pill">▣ AES-256-GCM</span>
-                    </div>
-                    <div class="notice">Важно: фрагмент после символа # содержит ключ расшифрования. Браузер не отправляет его в HTTP-запросе, но ссылка целиком даёт доступ к секрету. Передавайте её только адресату.</div>
-                    <div class="result-actions">
-                        <button class="primary" id="newBtn" type="button">Создать ещё один секрет</button>
-                    </div>
-                </div>
+    <div class="panel">
+        <div class="label">Ваша секретная ссылка</div>
+        <div class="resultcard">
+            <div class="smallcap">LINK · PRIVATE</div>
+            <div class="linkrow">
+                <input id="shareLink" readonly value="">
+                <button class="copy" type="button" data-copy="#shareLink">Копировать</button>
+            </div>
+        </div>
+        <div class="pills">
+            <span class="pill">⌛ Живёт: <b id="resultExpiry">3 часа</b></span>
+            <span class="pill">◉ <b id="resultOnce">Одноразовый доступ</b></span>
+            <span class="pill">▣ AES-256-GCM</span>
+        </div>
+        <div class="notice">Важно: фрагмент после символа # содержит ключ расшифрования. Браузер не отправляет его в HTTP-запросе, но ссылка целиком даёт доступ к секрету. Передавайте её только адресату.</div>
+        <div class="result-actions">
+            <button class="primary" id="newBtn" type="button">Создать ещё один секрет</button>
+        </div>
+    </div>
 
-            </section>
+</section>
 
 <?php $content = ob_get_clean(); require __DIR__.'/partials/layout.php' ?>

@@ -353,6 +353,7 @@ select {
     padding: 0 16px;
     font: 700 11px Manrope;
     cursor: pointer;
+    height: 42px;
 }
 
 .alert {
@@ -502,10 +503,6 @@ select {
     margin-top: 10px;
 }
 
-.secret-actions .copy {
-    height: 42px;
-}
-
 /* Error */
 .errorwrap {
     text-align: center;
@@ -602,9 +599,5 @@ select {
 
     .linkrow input {
         height: 43px;
-    }
-
-    .copy {
-        height: 42px;
     }
 }

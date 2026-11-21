@@ -18,7 +18,6 @@ $title = 'Секрет не найден — Тихо';
         <div class="errorcode">ERROR / 404</div>
         <h1>Секрет не найден</h1>
         <p>Возможно, ссылка устарела, секрет уже был просмотрен или адрес указан с ошибкой.</p>
-        <div class="errdetails">CODE: SECRET_NOT_FOUND<br>STATUS: 404</div>
         <a class="primary error-home" href="/">Вернуться на главную</a>
     </div>
 </section>
