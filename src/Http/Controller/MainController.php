@@ -19,7 +19,7 @@ final readonly class MainController
 
     public function home(): ResponseInterface
     {
-        return $this->helper->render('home.php');
+        return $this->helper->render(__DIR__.'/../../../templates/home.php');
     }
 
     public function createSecret(ServerRequestInterface $request): ResponseInterface
@@ -60,12 +60,12 @@ final readonly class MainController
             return $this->secretNotFound();
         }
 
-        return $this->helper->render('show-secret.php', ['secret' => $secret]);
+        return $this->helper->render(__DIR__.'/../../../templates/show-secret.php', ['secret' => $secret]);
     }
 
     public function secretNotFound(): ResponseInterface
     {
-        return $this->helper->render('secret-not-found.php');
+        return $this->helper->render(__DIR__.'/../../../templates/secret-not-found.php');
     }
 
     /**

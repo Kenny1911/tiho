@@ -22,7 +22,7 @@ $request = (new ServerRequestCreator($factory, $factory, $factory, $factory))->f
 
 $secretsStorage = new FileCache(dirname(__DIR__) . '/var/secrets');
 
-$templater = new PhpTemplater(__DIR__.'/../templates');
+$templater = new PhpTemplater();
 
 $controller = new MainController(
     helper: new ControllerHelper($templater),
