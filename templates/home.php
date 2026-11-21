@@ -1,42 +1,112 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>Password Exchange</title>
-</head>
-<body>
-<h1>Create a secret</h1>
+<?php
 
-<form id="secret-form">
-    <label for="secret">Secret</label>
-    <textarea id="secret" name="secret" required></textarea>
-    <button type="submit">Create</button>
-</form>
+declare(strict_types=1);
 
-<p id="success"></p>
-<p id="error" role="alert"></p>
+$title = 'Тихо — безопасная передача секретов';
 
-<script>
-    document.querySelector('#secret-form').addEventListener('submit', async (event) => {
-        event.preventDefault();
-        document.querySelector('#success').textContent = '';
-        document.querySelector('#error').textContent = '';
+require __DIR__ . '/partials/head.php';
+require __DIR__ . '/partials/header.php';
+?>
 
-        const response = await fetch('/api/secrets', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({secret: document.querySelector('#secret').value}),
-        });
-        const data = await response.json();
+<main>
+    <section class="view active" id="create">
+        <div class="eyebrow">PRIVATE SHARING / 001</div>
+        <h1>Передайте секрет.<br>Не оставляйте следов.</h1>
+        <p class="intro">Сообщение будет зашифровано в вашем браузере. Мы сохраним только зашифрованные данные — без доступа к содержимому.</p>
 
-        if (!response.ok) {
-            document.querySelector('#error').textContent = data.error ?? 'Request failed.';
+        <form class="panel" id="secret-form" novalidate>
+            <div class="fieldhead">
+                <span class="label">Ваш секрет</span>
+                <span class="hint">Текст или пароль</span>
+            </div>
+            <textarea id="secret" name="secret" maxlength="10000" placeholder="Вставьте пароль, токен или конфиденциальное сообщение…" required></textarea>
+            <div class="meta"><span>END-TO-END ENCRYPTED</span><span id="count">0 / 10 000</span></div>
 
-            return;
-        }
+            <div class="sectionline"></div>
+            <div class="settings-title">Настройки ссылки</div>
+            <div class="settings">
+                <div class="control">
+                    <label for="expiry">Срок действия</label>
+                    <div class="selectwrap">
+                        <select id="expiry" name="expiry">
+                            <option value="1 час">1 час</option>
+                            <option value="3 часа" selected>3 часа</option>
+                            <option value="1 день">1 день</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="control">
+                    <label>Доступ</label>
+                    <div class="togglebox">
+                        <div class="togglecopy">
+                            <strong>Одноразовая ссылка</strong>
+                            <span>Удалить после первого просмотра</span>
+                        </div>
+                        <input class="switch" type="checkbox" id="once" name="once" checked>
+                    </div>
+                </div>
+            </div>
 
-        document.querySelector('#success').textContent = `${window.location.origin}/secret/${data.secretId}`;
-    });
-</script>
-</body>
-</html>
+            <div class="securitynote">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+                <span>Ключ шифрования будет передан отдельно от данных. Ссылка доступна только до истечения срока или первого просмотра — в зависимости от настроек.</span>
+            </div>
+
+            <p class="alert" id="error" role="alert" hidden></p>
+
+            <button class="primary" type="submit" id="createBtn">Зашифровать и создать ссылку <span>↗</span></button>
+        </form>
+
+        <?php
+        $footItems = ['⌑ AES-256-GCM', '◈ Ключ не хранится на сервере', '◷ Автоудаление'];
+        require __DIR__ . '/partials/footer.php';
+        ?>
+    </section>
+
+    <section class="view" id="result">
+        <div class="eyebrow">PRIVATE SHARING / 002</div>
+        <div class="resulthead">
+            <div class="successicon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6"/>
+                </svg>
+            </div>
+            <div>
+                <div class="label">Секрет готов к отправке</div>
+                <div class="hint">Данные зашифрованы на этом устройстве</div>
+            </div>
+        </div>
+        <h1>Ссылка создана.<br>Теперь ваша очередь.</h1>
+        <p class="intro">Отправьте ссылку получателю удобным способом. Не публикуйте её в открытых каналах.</p>
+
+        <div class="panel">
+            <div class="label">Ваша секретная ссылка</div>
+            <div class="resultcard">
+                <div class="smallcap">LINK · PRIVATE</div>
+                <div class="linkrow">
+                    <input id="shareLink" readonly value="">
+                    <button class="copy" type="button" data-copy="#shareLink">Копировать</button>
+                </div>
+            </div>
+            <div class="pills">
+                <span class="pill">⌛ Живёт: <b id="resultExpiry">3 часа</b></span>
+                <span class="pill">◉ <b id="resultOnce">Одноразовый доступ</b></span>
+                <span class="pill">▣ AES-256-GCM</span>
+            </div>
+            <div class="notice">Важно: фрагмент после символа # содержит ключ расшифрования. Браузер не отправляет его в HTTP-запросе, но ссылка целиком даёт доступ к секрету. Передавайте её только адресату.</div>
+            <div class="result-actions">
+                <button class="primary" id="newBtn" type="button">Создать ещё один секрет</button>
+            </div>
+        </div>
+
+        <?php
+        $footItems = ['✓ Ссылка готова', 'Не пересылайте её в общие чаты'];
+        require __DIR__ . '/partials/footer.php';
+        ?>
+    </section>
+</main>
+
+<?php require __DIR__ . '/partials/foot.php'; ?>
