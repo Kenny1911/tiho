@@ -10,6 +10,10 @@
     --red: #b74343;
     --redbg: #fff0ed;
     --shadow: 0 24px 70px rgba(27, 47, 37, .08);
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
+        "Liberation Mono", monospace;
 }
 
 * {
@@ -20,7 +24,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: Manrope, system-ui, sans-serif;
+    font-family: var(--font-sans);
     min-height: 100vh;
 }
 
@@ -89,7 +93,7 @@ main {
 }
 
 .eyebrow {
-    font: 500 11px 'DM Mono', monospace;
+    font: 500 11px var(--font-mono);
     letter-spacing: 1.4px;
     text-transform: uppercase;
     color: var(--green);
@@ -145,7 +149,7 @@ textarea {
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 17px;
-    font: 14px/1.65 Manrope, sans-serif;
+    font: 14px/1.65 var(--font-sans);
     color: var(--ink);
     outline: none;
     background: #fcfdfa;
@@ -171,7 +175,7 @@ textarea.invalid {
     justify-content: space-between;
     margin-top: 9px;
     color: #929b95;
-    font: 10px 'DM Mono', monospace;
+    font: 10px var(--font-mono);
 }
 
 .sectionline {
@@ -207,7 +211,7 @@ select {
     border-radius: 11px;
     background: #fff;
     padding: 0 13px;
-    font: 12px Manrope;
+    font: 12px var(--font-sans);
     color: var(--ink);
     outline: none;
 }
@@ -309,7 +313,7 @@ select {
     height: 52px;
     background: var(--green);
     color: #fff;
-    font: 800 13px Manrope;
+    font: 800 13px var(--font-sans);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -336,7 +340,7 @@ select {
     border: 1px solid var(--line);
     border-radius: 11px;
     background: #fff;
-    font: 700 11px Manrope;
+    font: 700 11px var(--font-sans);
     color: var(--ink);
     cursor: pointer;
 }
@@ -351,7 +355,7 @@ select {
     background: var(--green);
     color: white;
     padding: 0 16px;
-    font: 700 11px Manrope;
+    font: 700 11px var(--font-sans);
     cursor: pointer;
     height: 42px;
 }
@@ -423,7 +427,7 @@ select {
 }
 
 .resultcard .smallcap {
-    font: 10px 'DM Mono';
+    font: 10px var(--font-mono);
     letter-spacing: 1px;
     color: var(--muted);
     text-transform: uppercase;
@@ -441,7 +445,7 @@ select {
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 0 12px;
-    font: 11px 'DM Mono';
+    font: 11px var(--font-mono);
     color: #58635c;
     background: white;
     outline: none;
@@ -489,7 +493,7 @@ select {
     border: 1px solid var(--line);
     border-radius: 10px;
     background: #fff;
-    font: 12px/1.7 'DM Mono', monospace;
+    font: 12px/1.7 var(--font-mono);
     color: var(--ink);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -521,7 +525,7 @@ select {
 }
 
 .errorcode {
-    font: 500 11px 'DM Mono';
+    font: 500 11px var(--font-mono);
     letter-spacing: 2px;
     color: var(--red);
     margin-bottom: 12px;
@@ -549,7 +553,7 @@ select {
     text-align: left;
     max-width: 430px;
     margin: 0 auto 22px;
-    font: 10px/1.6 'DM Mono';
+    font: 10px/1.6 var(--font-mono);
     color: #78827b;
 }
 
