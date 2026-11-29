@@ -24,6 +24,8 @@ final readonly class SecretStorage
         if ($secret->id->equals($id)) {
             return $secret;
         }
+
+        return null;
     }
 
     public function has(Uuid $id): bool
@@ -33,7 +35,9 @@ final readonly class SecretStorage
 
     public function save(Secret $secret): void
     {
-        $this->cache->set((string) $secret->id, $secret);
+        $ttl = $secret->expiredAt->getTimestamp() - time();
+
+        $this->cache->set((string) $secret->id, $secret, $ttl);
     }
 
     public function delete(Uuid $id): void

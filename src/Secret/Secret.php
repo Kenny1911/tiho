@@ -15,6 +15,6 @@ final readonly class Secret
         public string $cipherText,
         public \DateTimeImmutable $createdAt,
         public \DateTimeImmutable $expiredAt,
-        public bool $ontTime,
+        public bool $oneTime,
     ) {}
 }
