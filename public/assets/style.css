@@ -166,10 +166,6 @@ textarea::placeholder {
     color: #aab2ac;
 }
 
-textarea.invalid {
-    border-color: var(--red);
-}
-
 .meta {
     display: flex;
     justify-content: space-between;
@@ -361,7 +357,7 @@ select {
 }
 
 .alert {
-    margin: 18px 0 0;
+    margin: 18px 0;
     padding: 13px 15px;
     border-radius: 12px;
     background: var(--redbg);

@@ -8,6 +8,7 @@ use Kenny1911\PasswordExchange\Http\Kernel;
 use Kenny1911\PasswordExchange\Http\Router\Router;
 use Kenny1911\PasswordExchange\Psr\Log\StreamLogger;
 use Kenny1911\PasswordExchange\Psr\SimpleCache\FileCache;
+use Kenny1911\PasswordExchange\Secret\SecretStorage;
 use Kenny1911\PasswordExchange\Templater\PhpTemplater;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7Server\ServerRequestCreator;
@@ -20,7 +21,9 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 $factory = new Psr17Factory();
 $request = (new ServerRequestCreator($factory, $factory, $factory, $factory))->fromGlobals();
 
-$secretsStorage = new FileCache(dirname(__DIR__) . '/var/secrets');
+$secretsStorage = new SecretStorage(
+    cache: new FileCache(dirname(__DIR__) . '/var/secrets'),
+);
 
 $templater = new PhpTemplater();
 
@@ -33,6 +36,8 @@ $router = new Router();
 $router->get('/', $controller->home(...));
 $router->get('/secret/{id}', $controller->showSecret(...));
 $router->post('/api/secrets', $controller->createSecret(...));
+$router->get('/api/secret/{id}', $controller->getSecret(...));
+$router->post('/api/secret/{id}/delete', $controller->deleteSecret(...));
 
 $kernel = new Kernel(
     $router,

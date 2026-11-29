@@ -12,7 +12,7 @@ $title = 'Тихо — безопасная передача секретов';
     <h1>Передайте секрет.<br>Не оставляйте следов.</h1>
     <p class="intro">Сообщение будет зашифровано в вашем браузере. Мы сохраним только зашифрованные данные — без доступа к содержимому.</p>
 
-    <form class="panel" id="secret-form" novalidate>
+    <form class="panel" id="secret-form" method="post">
         <div class="fieldhead">
             <span class="label">Ваш секрет</span>
             <span class="hint">Текст или пароль</span>
@@ -27,9 +27,9 @@ $title = 'Тихо — безопасная передача секретов';
                 <label for="expiry">Срок действия</label>
                 <div class="selectwrap">
                     <select id="expiry" name="expiry">
-                        <option value="1 час">1 час</option>
-                        <option value="3 часа" selected>3 часа</option>
-                        <option value="1 день">1 день</option>
+                        <option value="60" selected>1 час</option>
+                        <option value="180">3 часа</option>
+                        <option value="1440">1 день</option>
                     </select>
                 </div>
             </div>
@@ -84,5 +84,103 @@ $title = 'Тихо — безопасная передача секретов';
     </div>
 
 </section>
+
+<script type="application/javascript">
+    document.addEventListener("DOMContentLoaded", () => {
+        const secretInput = document.getElementById('secret');
+        const counter = document.getElementById('count');
+
+        if (secretInput && counter) {
+            const updateCounter = () => {
+                counter.textContent = `${secretInput.value.length.toLocaleString('ru-RU')} / 10 000`;
+            };
+
+            secretInput.addEventListener('input', updateCounter);
+            updateCounter();
+        }
+
+        const form = document.getElementById('secret-form');
+
+        if (!form) {
+            return;
+        }
+
+        const errorBox = document.getElementById('error');
+        const submitButton = document.getElementById('createBtn');
+        const shareLink = document.getElementById('shareLink');
+        const resultExpiry = document.getElementById('resultExpiry');
+        const resultOnce = document.getElementById('resultOnce');
+        const expiry = document.getElementById('expiry');
+        const once = document.getElementById('once');
+
+        const showError = (message) => {
+            errorBox.textContent = message;
+            errorBox.hidden = false;
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            errorBox.hidden = true;
+
+            submitButton.disabled = true;
+
+            const encryptSecret = await (async () => {
+                try {
+                    return encrypt(secretInput.value, DEFAULT_ALGO);
+                } catch {
+                    showError('Не удалось зашифровать текст.');
+                    submitButton.disabled = false;
+                }
+            })()
+
+            try {
+                const response = await fetch('/api/secrets', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        algo: DEFAULT_ALGO,
+                        iv: encryptSecret.iv,
+                        cipherText: encryptSecret.ciphertext,
+                        expirationTime: parseInt(expiry.value),
+                        oneTime: once.checked,
+                    }),
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    showError(data.error ?? 'Не удалось создать секрет. Попробуйте ещё раз.');
+
+                    return;
+                }
+
+                shareLink.value = `${window.location.origin}/secret/${data.secretId}${createKeyHash(DEFAULT_ALGO, encryptSecret.key)}`;
+                resultExpiry.textContent = expiry.querySelector(`option[value="${expiry.value}"]`)?.text ?? `${expiry.value} мин`;
+                resultOnce.textContent = once.checked ? 'Одноразовый доступ' : 'Многоразовый доступ';
+
+                showView('result');
+            } catch (error) {
+                console.error(error)
+                showError('Не удалось связаться с сервером. Проверьте подключение и попробуйте снова.');
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+        document.getElementById('newBtn')?.addEventListener('click', () => {
+            secretInput.value = '';
+            secretInput.dispatchEvent(new Event('input'));
+            secretInput.classList.remove('invalid');
+            errorBox.hidden = true;
+            showView('create');
+            secretInput.focus();
+        });
+    });
+</script>
 
 <?php $content = ob_get_clean(); require __DIR__.'/partials/layout.php' ?>
