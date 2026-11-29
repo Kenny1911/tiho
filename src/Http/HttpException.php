@@ -17,6 +17,38 @@ final class HttpException extends \RuntimeException
         parent::__construct($message);
     }
 
+    /**
+     * @param array<string, string> $headers
+     */
+    public static function notFound(string $message = 'Not Found.', array $headers = []): self
+    {
+        return new self(404, $message, $headers);
+    }
+
+    /**
+     * @param array<string, string> $headers
+     */
+    public static function accessDenied(string $message = 'Forbidden.', array $headers = []): self
+    {
+        return new self(403, $message, $headers);
+    }
+
+    /**
+     * @param array<string, string> $headers
+     */
+    public static function badRequest(string $message = 'Bad Request.', array $headers = []): self
+    {
+        return new self(400, $message, $headers);
+    }
+
+    /**
+     * @param array<string, string> $headers
+     */
+    public static function unprocessableEntity(string $message = 'Unprocessable Entity.', array $headers = []): self
+    {
+        return new self(422, $message, $headers);
+    }
+
     public function getStatusCode(): int
     {
         return $this->statusCode;
