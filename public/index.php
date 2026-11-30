@@ -13,9 +13,6 @@ use Kenny1911\PasswordExchange\Templater\PhpTemplater;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7Server\ServerRequestCreator;
 
-error_reporting(E_ALL);
-ini_set('display_errors', 'On');
-
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 $factory = new Psr17Factory();
