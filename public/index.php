@@ -38,7 +38,7 @@ $router->post('/api/secret/{id}/delete', $controller->deleteSecret(...));
 
 $kernel = new Kernel(
     $router,
-    new StreamLogger(__DIR__ . '/../var/app.log'),
+    new StreamLogger(__DIR__ . '/../var/log/app.log'),
 );
 
 $response = $kernel->handle($request);
